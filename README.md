@@ -2,7 +2,7 @@
 
 A purple and warm off-white landing page for Shifty, connecting restaurants looking for staff with people looking for restaurant work. Published with GitHub Pages.
 
-**Website:** https://viktorvanchov.github.io/shifty/
+**Website:** https://shifty.mk/
 
 ## Local development
 
@@ -35,8 +35,8 @@ Page copy uses `data-i18n` keys in `index.html`; Macedonian translations are in 
 
 Hero, audience-card, and registration-section buttons link directly to the matching Google Form in the same tab. The header Register button leads to the choice of forms. The forms are questionnaires in Macedonian; the page explains this in both languages.
 
-- [Restaurant/company questionnaire](https://docs.google.com/forms/d/e/1FAIpQLSfoK0FfWm3SF69ETOq4QsDGu4lbcuCc0Rvu7ujj5DT_COLRrA/viewform)
-- [Worker questionnaire](https://docs.google.com/forms/d/e/1FAIpQLSdgBvmyeItlzpUliH3jFv2BsTFVbWh77Y2zmos-AJJ7jHS9HA/viewform)
+- [Restaurant/company questionnaire](https://docs.google.com/forms/d/e/1FAIpQLScEsGwiaidlW6ssQD9U8W-ZSjvSAWtsUe7pqnlDy83h7VGZtA/viewform)
+- [Worker questionnaire](https://docs.google.com/forms/d/e/1FAIpQLSdQGiOCe9RKKtcC9vXxKK1IcR6lAVI4xkNzAB9gKSYt1vfeyg/viewform)
 
 To replace a form, update all three matching `a[data-registration]` links in `index.html`.
 
