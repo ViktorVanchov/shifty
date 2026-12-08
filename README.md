@@ -1,6 +1,6 @@
 # Shifty
 
-A purple and warm off-white landing page for Shifty, connecting restaurants looking for staff with people looking for restaurant work. Published with GitHub Pages.
+A bilingual pilot-waitlist website for Shifty, connecting hospitality venues and workers. Includes a transparent character illustration, light/dark themes, and explicit Google Forms destinations. Published with GitHub Pages.
 
 **Website:** https://shifty.mk/
 
@@ -22,8 +22,13 @@ Then open http://localhost:8000.
 - `styles.css` — responsive layout and styling
 - `language.js` — Macedonian/English translations and language preference
 - `navigation.js` — visible-section navigation state
+- `theme.js` — system/light/dark preference, applied before styles load
 - `assets/fonts/` — self-hosted Manrope WOFF2 subsets and SIL Open Font License
+- `assets/mascot/` — transparent PNG master, responsive WebP assets, and generation provenance
+- `tests/test_site.py` — browser regression checks for preferences, navigation, and fallbacks
 - `.nojekyll` — serves the files directly without Jekyll processing
+
+When changing the theme, styles, or translation bundle, update their shared `?v=` revision in `index.html` so returning visitors receive matching assets after deployment.
 
 ## Languages
 
@@ -31,26 +36,48 @@ Use the MK / ENG switch in the header to change the full page between Macedonian
 
 Page copy uses `data-i18n` keys in `index.html`; Macedonian translations are in `language.js`. Accessibility labels, page title, and description also change with the selected language.
 
-## Registration forms
+## Waitlist flow
 
-Hero, audience-card, and registration-section buttons link directly to the matching Google Form in the same tab. The header Register button leads to the choice of forms. The forms are questionnaires in Macedonian; the page explains this in both languages.
+The hero's “I need staff” and “I'm looking for work” links scroll to the matching role card and focus it for keyboard users. Header and closing waitlist links scroll to the role choices. Only the two explicitly labeled “Join the … waitlist” actions leave the site, in the same tab.
 
-- [Restaurant/company questionnaire](https://docs.google.com/forms/d/e/1FAIpQLScEsGwiaidlW6ssQD9U8W-ZSjvSAWtsUe7pqnlDy83h7VGZtA/viewform)
-- [Worker questionnaire](https://docs.google.com/forms/d/e/1FAIpQLSdQGiOCe9RKKtcC9vXxKK1IcR6lAVI4xkNzAB9gKSYt1vfeyg/viewform)
+Both actions identify Google Forms and the Macedonian form language through visible notes associated with `aria-describedby`. The copy explains that joining expresses interest in the pilot; it does not create an account, book a shift, or provide a sign-in service. The current form descriptions say the team will contact respondents with pilot details. No forms are submitted by the website or its tests.
 
-To replace a form, update all three matching `a[data-registration]` links in `index.html`.
+- [Restaurant pilot waitlist](https://docs.google.com/forms/d/e/1FAIpQLScEsGwiaidlW6ssQD9U8W-ZSjvSAWtsUe7pqnlDy83h7VGZtA/viewform)
+- [Worker pilot waitlist](https://docs.google.com/forms/d/e/1FAIpQLSdQGiOCe9RKKtcC9vXxKK1IcR6lAVI4xkNzAB9gKSYt1vfeyg/viewform)
+
+To replace a form, update its `a[data-registration]` link in `index.html`, the expected URL in `tests/test_site.py`, and this reference.
+
+## Themes
+
+The default follows the system color scheme. The theme selector offers System, Light, and Dark; explicit choices are saved as `shifty-theme`. System changes and changes made in another tab are reflected immediately. Storage failures do not prevent switching for the current visit. `theme.js` runs in the head before styles to apply a saved preference without flashing the opposite theme.
+
+The CSS also honors system dark mode when JavaScript is unavailable. The theme selector stays hidden in that case, while English content, role links, form links, and native FAQ disclosures remain usable. Each theme has semantic colors for surfaces, text, focus, inputs, and button states; dark mode uses a lighter purple for contrast.
 
 ## Brand
 
-The implementation follows `shifty-developer-reference-v1.md`. Exact hex colors, semantic roles, spacing, radii, and control states are centralized in `styles.css`. The site uses a light theme, a deep-purple registration section, and a small decorative pink accent. Both audiences share the same card styling.
+The original light brand foundation is documented in `shifty-developer-reference-v1.md`. The subsequent owner request authorizes the character, waitlist overhaul, and a full dark theme. Exact light core colors, semantic roles, spacing, radii, and control states are centralized in `styles.css`. Both audiences share the same identity and card styling.
 
 Manrope is self-hosted with `font-display: swap` and weights 400–700. Latin, Latin Extended, Cyrillic, and Cyrillic Extended subsets are included for English and Macedonian. The font is distributed under `assets/fonts/OFL.txt`; font files were obtained from Google Fonts, and the license from the Google Fonts Manrope repository. There are no third-party font requests at runtime.
 
-Final logo artwork has not been selected. Header and footer use a plain site-name home link, not a proposed production wordmark. The previous blue SVG logo and favicon are retained in `assets/concepts/` as legacy references and are not loaded by the website. Add approved production logo variants and app/favicon exports once supplied; no new mark has been selected or invented. The two PNG concepts and PDF mentioned in the handoff are not present in this repository. The landing page uses no stock photography.
+The owner-supplied purple hospitality character is used in the hero. `assets/mascot/shifty-host.png` is a 1200 × 1310 RGBA PNG master with a transparent background, created using the built-in image generation tool to extract the character. The exact final prompt and provenance are in `assets/mascot/source.json`. WebP delivery encodings retain transparency at 600px (about 86 KB) and 1200px (about 270 KB); the PNG remains the fallback and downloadable master. The image has explicit dimensions and responsive source selection to avoid layout shifts and unnecessary transfer size. It is decorative; all actions and information remain live HTML text.
 
-The reference's proposed typography and UI rules are implemented for review. Logo selection and production exports remain pending. This landing page continues to link to the existing questionnaires; it does not expose shift listings, payments, application management, or verification claims.
+Final standalone logo artwork has not been selected. Header and footer use live site-name links. The character's shirt artwork is preserved as part of the supplied character; it is not extracted as a production logo. Legacy blue artwork remains under `assets/concepts/` and is not loaded. The landing page uses no stock photography.
 
-Before release, review both languages at 320px, 768px, 1024px, and 1440px, at 200% zoom, with keyboard navigation and reduced motion. Verify all six registration links, language persistence, and the FAQ disclosures.
+Standalone logo selection and production logo/icon exports remain pending. The website does not expose shift listings, payments, account authentication, or application management.
+
+## Browser checks
+
+There are no runtime dependencies or build step. Optional regression tests use Python and Playwright:
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python -m unittest discover -s tests -v
+```
+
+The suite starts its own local HTTP server. If using an existing Chromium installation, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable. Tests cover role-to-form routing without submitting forms, both languages and themes at 320/768/1024/1440px, 200% reflow/text resizing, keyboard and FAQ behavior, preference persistence, system theme changes, cross-tab synchronization, blocked storage, and JavaScript-disabled fallback.
+
+For visual/accessibility review, inspect the same language/theme/viewport combinations, expanded FAQs, button hover/pressed states, keyboard focus, and reduced motion. Automated WCAG A/AA scans were also run on all 16 combinations during this implementation; automated checks do not replace assistive-technology review.
 
 ## Deployment
 

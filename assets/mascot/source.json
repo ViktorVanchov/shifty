@@ -1,0 +1,8 @@
+{
+  "tool": "Built-in image_gen",
+  "use_case": "background-extraction",
+  "reference": "User-supplied Shifty hospitality character",
+  "prompt": "Use case: background-extraction. Asset type: production Shifty website mascot PNG. Input image is the EDIT TARGET. Remove ONLY the white background and make it genuinely transparent. Preserve this exact friendly purple furry hospitality mascot, full body including tail, paws, ears, hair, whiskers, black t-shirt with existing Shifty lettering, tray, white coffee cup, pink lemonade and straw. Keep the exact character identity, pose, colors, texture, facial expression and proportions. Preserve all white subject areas including muzzle, eyes, cup and shirt label as opaque. Keep fine fur edges and whiskers with clean alpha, no white matte or halo. No additions, no new text, no shadow backdrop, no checkerboard pixels. Fit complete subject inside the canvas with a little transparent margin. Output transparent PNG.",
+  "master": "shifty-host.png",
+  "note": "Transparent PNG master preserved. WebP derivatives are delivery encodings of the same artwork."
+}
