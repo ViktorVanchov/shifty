@@ -4,22 +4,17 @@
     skip: 'Кон содржината',
     navRestaurants: 'За локали',
     navWorkers: 'За работници',
-    navHow: 'Како функционира',
+    navQuestions: 'Прашања',
     themeLabel: 'Тема на изгледот',
     themeSystem: 'Системска',
     themeLight: 'Светла',
     themeDark: 'Темна',
     joinWaitlist: 'На листата на чекање',
-    launchLabel: 'Ново поглавје за угостителството',
     heroTitle: 'Добри луѓе.<br><span>Одлични смени.</span>',
-    heroIntro: 'Вистинските луѓе. Вистинското место.<br>Мала помош за да се поврзат.',
-    heroDescription: 'Ја подготвуваме пилот-верзијата на Shifty за локали и угостителски работници. Пријавете го вашиот интерес на листата на чекање пред почетокот.',
+    heroDescription: 'Ги поврзуваме угостителските локали и работниците. Приклучете се на листата на чекање за пилот-верзијата на Shifty како локал или работник.',
     needStaff: 'Барам персонал',
     lookingForWork: 'Барам работа',
     heroNote: 'Изберете ја вашата улога. Формуларот е веднаш подолу.',
-    mascotCaption: 'Тука за луѓето зад добрата услуга.',
-    bandTitle: 'Добрата услуга започнува со добар тим.',
-    bandBody: 'Една заедница. Два начина да се приклучите.',
     waitlistEyebrow: 'Листа на чекање за пилот-верзијата',
     waitlistTitle: 'Која е вашата страна на масата?',
     waitlistIntro: 'Изберете го соодветниот формулар. Ќе преминете на Google Forms за да пополните краток формулар на македонски јазик.',
@@ -37,14 +32,6 @@
     workerAction: 'Пријави се на листата за работници',
     formNote: 'Се отвора Google Forms · На македонски',
     waitlistExplainer: 'Со ова пријавувате интерес за пилот-верзијата. Не се создава Shifty профил и не се резервира смена.',
-    howEyebrow: 'Едноставен прв чекор',
-    howTitle: 'Од „здраво“ до листата на чекање.',
-    step1Title: 'Изберете ја вашата улога',
-    step1Body: 'Локал што бара персонал или лице што бара работа? Изберете ја соодветната листа погоре.',
-    step2Title: 'Пополнете го формуларот',
-    step2Body: 'Продолжете на Google Forms, внесете ги вашите податоци и испратете го формуларот. Двата формулари се на македонски.',
-    step3Title: 'Дознајте повеќе за пилот-верзијата',
-    step3Body: 'Тимот на Shifty ќе ве контактира со повеќе информации за пилот-верзијата. Датумот за почеток сè уште не е објавен.',
     faqEyebrow: 'Добро е да се знае',
     faqTitle: 'Неколку работи,<br>сосема јасно.',
     faqIntro: 'На почеток сме. Еве што значи пријавувањето во моментов.',
@@ -98,6 +85,7 @@
     document.querySelector('.site-header nav').setAttribute('aria-label', text.navigation);
     document.querySelector('.site-footer nav').setAttribute('aria-label', text.footerNavigation);
     document.querySelector('.language-switch').setAttribute('aria-label', text.language);
+    document.dispatchEvent(new Event('shifty:languagechange'));
     if (remember) {
       try { localStorage.setItem(storageKey, language); } catch { /* Switching works without storage. */ }
     }

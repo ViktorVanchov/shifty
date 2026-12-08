@@ -12,10 +12,10 @@
   <meta name="twitter:card" content="summary">
   <title>Shifty — Good people. Great shifts.</title>
   <link rel="canonical" href="https://shifty.mk/">
-  <script src="./theme.js?v=20261208b"></script>
+  <script src="./theme.js?v=20261208c"></script>
   <link rel="stylesheet" href="./assets/fonts/manrope.css">
-  <link rel="stylesheet" href="./styles.css?v=20261208b">
-  <script src="./language.js?v=20261208b" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261208c">
+  <script src="./language.js?v=20261208c" defer></script>
   <script src="./navigation.js" defer></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
     <nav aria-label="Main navigation">
       <a href="#restaurants" data-i18n="navRestaurants">For restaurants</a>
       <a href="#workers" data-i18n="navWorkers">For workers</a>
-      <a href="#how-it-works" data-i18n="navHow">How it works</a>
+      <a href="#faq" data-i18n="navQuestions">Questions</a>
     </nav>
     <div class="header-actions">
       <div class="language-switch" role="group" aria-label="Language">
@@ -33,23 +33,25 @@
         <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
       </div>
       <div class="theme-control" hidden>
-        <label class="visually-hidden" for="theme-choice" data-i18n="themeLabel">Color theme</label>
-        <select id="theme-choice">
-          <option value="system" data-i18n="themeSystem">System</option>
-          <option value="light" data-i18n="themeLight">Light</option>
-          <option value="dark" data-i18n="themeDark">Dark</option>
-        </select>
+        <span class="visually-hidden" id="theme-label" data-i18n="themeLabel">Color theme</span>
+        <button class="theme-trigger" id="theme-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-labelledby="theme-label theme-current">
+          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>
+          <span id="theme-current">System</span>
+          <svg class="theme-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-labelledby="theme-label" hidden>
+          <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-theme-value="system"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="themeSystem">System</span><span class="theme-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-value="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><span data-i18n="themeLight">Light</span><span class="theme-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-value="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5a8.5 8.5 0 1 0 9.5 9.5Z"/></svg><span data-i18n="themeDark">Dark</span><span class="theme-check" aria-hidden="true">✓</span></button>
+        </div>
       </div>
-      <a class="button button-small" href="#waitlist" data-i18n="joinWaitlist">Join the waitlist</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="launch-label"><span aria-hidden="true">✳</span><span data-i18n="launchLabel">A new chapter for hospitality</span></p>
         <h1 id="hero-title" data-i18n="heroTitle">Good people.<br><span>Great shifts.</span></h1>
-        <p class="hero-intro" data-i18n="heroIntro">The right people. The right place.<br>A little help bringing them together.</p>
-        <p class="hero-description" data-i18n="heroDescription">We’re preparing the Shifty pilot for restaurants and hospitality workers. Join the waitlist to express your interest before launch.</p>
+        <p class="hero-description" data-i18n="heroDescription">We’re bringing hospitality venues and workers together. Join the Shifty pilot waitlist as a venue or a worker.</p>
         <div class="hero-actions">
           <a class="button" href="#restaurants"><span data-i18n="needStaff">I need staff</span><span aria-hidden="true">↓</span></a>
           <a class="button button-outline" href="#workers"><span data-i18n="lookingForWork">I’m looking for work</span><span aria-hidden="true">↓</span></a>
@@ -58,11 +60,9 @@
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="mascot-backdrop"></div>
-        <picture><source type="image/webp" srcset="./assets/mascot/shifty-host-600.webp 600w, ./assets/mascot/shifty-host-1200.webp 1200w" sizes="(min-width: 1024px) 480px, (min-width: 768px) 400px, 320px"><img class="mascot" src="./assets/mascot/shifty-host.png" width="1200" height="1310" alt="" fetchpriority="high" decoding="async"></picture>
-        <span class="mascot-caption" data-i18n="mascotCaption">Here for the people behind the service.</span>
+        <picture><source type="image/webp" srcset="./assets/mascot/shifty-host-600.webp 600w, ./assets/mascot/shifty-host-1200.webp 1200w" sizes="(min-width: 1024px) 440px, (min-width: 768px) 320px, 240px"><img class="mascot" src="./assets/mascot/shifty-host.png" width="1200" height="1310" alt="" fetchpriority="high" decoding="async"></picture>
       </div>
     </section>
-    <div class="community-band"><div class="wrap"><p data-i18n="bandTitle">Good service starts with a good team.</p><span data-i18n="bandBody">One community. Two ways to join.</span></div></div>
     <section class="waitlist-section wrap" id="waitlist" aria-labelledby="waitlist-title">
       <div class="section-heading">
         <p class="eyebrow" data-i18n="waitlistEyebrow">The pilot waitlist</p>
@@ -93,16 +93,8 @@
       </div>
       <p class="waitlist-explainer" data-i18n="waitlistExplainer">This registers your interest in the pilot. It does not create a Shifty account or book a shift.</p>
     </section>
-    <section class="how-section" id="how-it-works" aria-labelledby="how-title"><div class="wrap">
-      <div class="section-heading"><p class="eyebrow" data-i18n="howEyebrow">A simple first step</p><h2 id="how-title" data-i18n="howTitle">From “hello” to the waitlist.</h2></div>
-      <ol class="steps">
-        <li><span class="step-number" aria-hidden="true">01</span><h3 data-i18n="step1Title">Choose your role</h3><p data-i18n="step1Body">A restaurant looking for staff, or a person looking for work? Pick your waitlist above.</p></li>
-        <li><span class="step-number" aria-hidden="true">02</span><h3 data-i18n="step2Title">Complete the form</h3><p data-i18n="step2Body">Continue to Google Forms, add your details and submit. Both forms are in Macedonian.</p></li>
-        <li><span class="step-number" aria-hidden="true">03</span><h3 data-i18n="step3Title">Hear about the pilot</h3><p data-i18n="step3Body">The Shifty team will contact you with more information about the pilot. No launch date is announced yet.</p></li>
-      </ol>
-    </div></section>
     <section class="faq wrap" id="faq" aria-labelledby="faq-title">
-      <div><p class="eyebrow" data-i18n="faqEyebrow">Good to know</p><h2 id="faq-title" data-i18n="faqTitle">A few things,<br>made clear.</h2><p class="faq-intro" data-i18n="faqIntro">We’re at the beginning. Here’s what joining means right now.</p></div>
+      <div class="faq-heading"><p class="eyebrow" data-i18n="faqEyebrow">Good to know</p><h2 id="faq-title" data-i18n="faqTitle">A few things,<br>made clear.</h2><p class="faq-intro" data-i18n="faqIntro">We’re at the beginning. Here’s what joining means right now.</p></div>
       <div class="faq-list">
         <details><summary><span data-i18n="faqQuestion1">What am I signing up for?</span><span class="disclosure-icon" aria-hidden="true">+</span></summary><p data-i18n="faqAnswer1">You’re expressing interest in the Shifty pilot. After you submit the Google Form, the team can contact you with more details. Joining the waitlist does not guarantee a job, staff or a place in the pilot.</p></details>
         <details><summary><span data-i18n="faqQuestion2">Can I sign in or browse shifts?</span><span class="disclosure-icon" aria-hidden="true">+</span></summary><p data-i18n="faqAnswer2">This website is currently for the pilot waitlist. Shifty accounts, sign-in and shift browsing are not available here yet.</p></details>
