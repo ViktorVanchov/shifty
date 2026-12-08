@@ -3,12 +3,13 @@
 
   const translations = {
     mk: {
+  "connection": "поврзани преку Shifty со",
   "skip": "Кон содржината",
   "navRestaurants": "За ресторани",
   "navWorkers": "За работници",
   "navIdea": "Идејата",
   "register": "Регистрација",
-  "heroEyebrow": "<span class=\"mini-spark\" aria-hidden=\"true\">✳</span> ПОЛЕСНО ДО ВИСТИНСКИТЕ ЛУЃЕ",
+  "heroEyebrow": "<span class=\"mini-spark\" aria-hidden=\"true\">✳</span> Полесно до вистинските луѓе",
   "heroTitle": "Добри луѓе.<br><span>Одлични смени.</span>",
   "heroIntro": "Ресторани што бараат персонал.<br>Луѓе што бараат работа во ресторан.<br><strong>Shifty ги поврзува.</strong>",
   "needStaff": "Барам персонал",
@@ -17,23 +18,23 @@
   "stripTitle": "Две страни на иста маса.",
   "stripRestaurants": "Ресторани на кои им треба помош.",
   "stripWorkers": "Луѓе подготвени да помогнат.",
-  "audienceEyebrow": "ПРОНАЈДЕТЕ ГО СВОЕТО МЕСТО",
+  "audienceEyebrow": "Пронајдете го своето место",
   "audienceTitle": "Вашата следна можност<br>почнува тука.",
   "audienceIntro": "Без разлика дали водите ресторан или барате работа во него, за вас има место во Shifty.",
-  "restaurantEyebrow": "ЗА РЕСТОРАНИ",
+  "restaurantEyebrow": "За ресторани",
   "restaurantTitle": "За полн ресторан<br>е потребен добар тим.",
   "restaurantIntro": "Вие грижете се за гостите. Shifty ве поврзува со луѓе што бараат работа во ресторан, за полесно да најдете помош кога ви е потребна.",
   "restaurantBenefit1": "Најдете персонал за вашиот ресторан",
   "restaurantBenefit2": "Добијте помош кога му е потребна на тимот",
   "restaurantBenefit3": "Посветете се на добрата услуга",
   "restaurantAction": "Имам ресторан",
-  "workerEyebrow": "ЗА РАБОТНИЦИ",
+  "workerEyebrow": "За работници",
   "workerTitle": "Вашите вештини.<br>Вашата следна смена.",
   "workerIntro": "Барате работа во ресторан? Shifty ве поврзува со ресторани на кои им требаат луѓе како вас. Вашата следна можност почнува со нов контакт.",
   "workerBenefit1": "Поврзете се со ресторани што бараат персонал",
   "workerBenefit2": "Искористете ги своите угостителски вештини",
   "workerBenefit3": "Пронајдете го своето место во тимот",
-  "registrationEyebrow": "ДА ГИ ПОВРЗЕМЕ ВИСТИНСКИТЕ ЛУЃЕ",
+  "registrationEyebrow": "Да ги поврземе вистинските луѓе",
   "registrationTitle": "Нов почеток.<br>Смена по ваша мерка.",
   "registrationIntro": "Изберете ја вашата улога и пополнете краток прашалник за да започнете со Shifty.",
   "registerRestaurant": "Регистрирајте ресторан",
@@ -41,13 +42,13 @@
   "restaurantFormNote": "Краток прашалник за ресторани",
   "workerFormNote": "Краток прашалник за работници",
   "formLanguageNote": "Прашалниците се на македонски јазик.",
-  "ideaEyebrow": "ИДЕЈАТА Е ЕДНОСТАВНА",
+  "ideaEyebrow": "Идејата е едноставна",
   "ideaTitle": "Помалку барање.<br>Повеќе поврзување.",
   "ideaIntro": "На ресторан му треба персонал. Некој бара работа. Потребен им е само начин да се пронајдат.",
   "ideaBody": "Токму затоа постои Shifty. За полесно поврзување на луѓето што ги водат рестораните со луѓето што ги одржуваат во движење.",
   "restaurants": "Ресторани",
   "workers": "Работници",
-  "faqEyebrow": "ДОБРО Е ДА СЕ ЗНАЕ",
+  "faqEyebrow": "Добро е да се знае",
   "faqTitle": "Неколку кратки<br>одговори.",
   "faqQuestion1": "Што е Shifty?<span aria-hidden=\"true\">+</span>",
   "faqAnswer1": "Shifty е платформа што ги поврзува рестораните што бараат персонал со луѓето што бараат работа во ресторан.",
@@ -66,8 +67,7 @@
       home: 'Shifty home',
       navigation: 'Main navigation',
       footerNavigation: 'Footer navigation',
-      language: 'Language',
-      connection: 'connected through Shifty to'
+      language: 'Language'
     },
     mk: {
       title: 'Shifty — Добри луѓе. Одлични смени.',
@@ -76,8 +76,7 @@
       home: 'Почетна страница на Shifty',
       navigation: 'Главна навигација',
       footerNavigation: 'Навигација во подножјето',
-      language: 'Јазик',
-      connection: 'поврзани преку Shifty со'
+      language: 'Јазик'
     }
   };
   const content = [...document.querySelectorAll('[data-i18n]')];
@@ -102,11 +101,10 @@
     document.querySelector('meta[name="description"]').content = text.description;
     document.querySelector('meta[property="og:title"]').content = text.title;
     document.querySelector('meta[property="og:description"]').content = text.socialDescription;
-    document.querySelectorAll('.wordmark').forEach(element => element.setAttribute('aria-label', text.home));
+    document.querySelectorAll('.site-name').forEach(element => element.setAttribute('aria-label', text.home));
     document.querySelector('.site-header nav').setAttribute('aria-label', text.navigation);
     document.querySelector('.site-footer nav').setAttribute('aria-label', text.footerNavigation);
     document.querySelector('.language-switch').setAttribute('aria-label', text.language);
-    document.querySelector('.connection img').alt = text.connection;
     if (remember) {
       try { localStorage.setItem(storageKey, language); } catch { /* Switching works without storage. */ }
     }

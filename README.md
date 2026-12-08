@@ -1,6 +1,6 @@
 # Shifty
 
-A blue-and-white landing page for Shifty, connecting restaurants looking for staff with people looking for restaurant work. Published with GitHub Pages.
+A purple and warm off-white landing page for Shifty, connecting restaurants looking for staff with people looking for restaurant work. Published with GitHub Pages.
 
 **Website:** https://viktorvanchov.github.io/shifty/
 
@@ -21,7 +21,8 @@ Then open http://localhost:8000.
 - `index.html` — page content and structure
 - `styles.css` — responsive layout and styling
 - `language.js` — Macedonian/English translations and language preference
-- `favicon.svg` — browser icon
+- `navigation.js` — visible-section navigation state
+- `assets/fonts/` — self-hosted Manrope WOFF2 subsets and SIL Open Font License
 - `.nojekyll` — serves the files directly without Jekyll processing
 
 ## Languages
@@ -41,7 +42,15 @@ To replace a form, update all three matching `a[data-registration]` links in `in
 
 ## Brand
 
-`assets/logo.svg` is a blue vector adaptation of the supplied Shifty logo reference. The landing page uses no stock photography.
+The implementation follows `shifty-developer-reference-v1.md`. Exact hex colors, semantic roles, spacing, radii, and control states are centralized in `styles.css`. The site uses a light theme, a deep-purple registration section, and a small decorative pink accent. Both audiences share the same card styling.
+
+Manrope is self-hosted with `font-display: swap` and weights 400–700. Latin, Latin Extended, Cyrillic, and Cyrillic Extended subsets are included for English and Macedonian. The font is distributed under `assets/fonts/OFL.txt`; font files were obtained from Google Fonts, and the license from the Google Fonts Manrope repository. There are no third-party font requests at runtime.
+
+Final logo artwork has not been selected. Header and footer use a plain site-name home link, not a proposed production wordmark. The previous blue SVG logo and favicon are retained in `assets/concepts/` as legacy references and are not loaded by the website. Add approved production logo variants and app/favicon exports once supplied; no new mark has been selected or invented. The two PNG concepts and PDF mentioned in the handoff are not present in this repository. The landing page uses no stock photography.
+
+The reference's proposed typography and UI rules are implemented for review. Logo selection and production exports remain pending. This landing page continues to link to the existing questionnaires; it does not expose shift listings, payments, application management, or verification claims.
+
+Before release, review both languages at 320px, 768px, 1024px, and 1440px, at 200% zoom, with keyboard navigation and reduced motion. Verify all six registration links, language persistence, and the FAQ disclosures.
 
 ## Deployment
 
